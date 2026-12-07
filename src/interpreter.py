@@ -30,6 +30,23 @@ def validate_address(address):
         )
 
 
+def reverse_bits(value):
+    """Reverse the significant bits of a non-negative integer."""
+    if not isinstance(value, int) or value < 0:
+        raise InterpreterError(
+            f"Недопустимое значение для bitreverse: {value}."
+        )
+
+    reversed_value = 0
+
+    while value:
+        reversed_value = (reversed_value << 1) | (value & 1)
+        value >>= 1
+
+    return reversed_value
+
+
+
 def read_code_bytes(memory, address, size, program_size):
     """Read instruction bytes from unified memory."""
     if address + size > program_size:
@@ -135,10 +152,20 @@ class VirtualMachine:
             value = self.read_memory(operand)
             self.write_memory(destination, value)
 
+
+        elif operation == "bitreverse":
+            source_address = self.read_memory(operand)
+            value = self.read_memory(source_address)
+            destination = self.read_memory(address)
+            result = reverse_bits(value)
+            self.write_memory(destination, result)
+
+
         else:
             raise InterpreterError(
-                f"Команда {operation} будет реализована на следующем этапе."
+                f"Неизвестная команда: {operation}."
             )
+
 
     def run(self):
         """Execute all instructions in the binary program."""
