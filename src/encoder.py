@@ -2,7 +2,6 @@
 
 from .errors import AssemblerError
 
-
 INSTRUCTION_FORMATS = {
     "load": {
         "opcode": 44,

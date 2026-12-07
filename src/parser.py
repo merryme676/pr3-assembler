@@ -5,7 +5,6 @@ from lark.exceptions import UnexpectedInput
 
 from .errors import AssemblySyntaxError
 
-
 GRAMMAR = r"""
 start: (_NL | instruction)*
 
