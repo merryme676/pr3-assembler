@@ -6,6 +6,12 @@ from src.encoder import encode_instruction, encode_program
 from src.errors import AssemblerError
 from src.parser import parse_source
 
+EXPECTED_PROGRAM_SIZE = 30
+LOAD_INSTRUCTION_SIZE = 6
+STANDARD_INSTRUCTION_SIZE = 8
+ADDRESS_FIELD_BITS = 26
+INVALID_OPCODE = 10
+
 
 def test_encodes_all_specification_instructions():
     """Check all four machine code sequences from the specification."""
@@ -26,7 +32,7 @@ bitreverse(450, 991)
     result = encode_program(parse_source(source))
 
     assert result == expected
-    assert len(result) == 30
+    assert len(result) == EXPECTED_PROGRAM_SIZE
 
 
 def test_load_instruction_has_six_bytes():
@@ -35,7 +41,7 @@ def test_load_instruction_has_six_bytes():
 
     result = encode_instruction(instruction)
 
-    assert len(result) == 6
+    assert len(result) == LOAD_INSTRUCTION_SIZE
     assert result == bytes.fromhex("EC A6 00 00 CD 01")
 
 
@@ -50,13 +56,13 @@ bitreverse(450, 991)
     instructions = parse_source(source)
 
     for instruction in instructions:
-        assert len(encode_instruction(instruction)) == 8
+        assert len(encode_instruction(instruction)) == STANDARD_INSTRUCTION_SIZE
 
 
 def test_rejects_invalid_opcode():
     """Reject an incorrect operation code."""
     instruction = parse_source("load(667, 461)")[0]
-    instruction["A"] = 10
+    instruction["A"] = INVALID_OPCODE
 
     with pytest.raises(AssemblerError):
         encode_instruction(instruction)
@@ -65,7 +71,7 @@ def test_rejects_invalid_opcode():
 def test_rejects_out_of_range_fields():
     """Reject values that exceed their bit width."""
     instruction = parse_source("load(667, 461)")[0]
-    instruction["B"] = 1 << 26
+    instruction["B"] = 1 << ADDRESS_FIELD_BITS
 
     with pytest.raises(AssemblerError):
         encode_instruction(instruction)
