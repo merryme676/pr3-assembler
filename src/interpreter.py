@@ -2,7 +2,7 @@
 
 import argparse
 import sys
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 from pathlib import Path
 
 from .errors import InterpreterError
@@ -13,6 +13,11 @@ LOAD_OPERAND_BITS = 13
 DEFAULT_OPERAND_BITS = 26
 BYTE_ORDER = "little"
 MAX_ADDRESS = (1 << ADDRESS_BITS) - 1
+
+MIN_BYTE_VALUE = 0
+MAX_BYTE_VALUE = 255
+OPCODE_PREFIX_SIZE = 6
+BIT_MASK_BASE = 1
 
 INSTRUCTION_FORMATS = {
     44: {"operation": "load", "size": 6, "c_bits": LOAD_OPERAND_BITS},
@@ -39,7 +44,7 @@ def read_code_bytes(memory, address, size, program_size):
 
     values = [memory.get(index, 0) for index in range(address, address + size)]
 
-    if any(not isinstance(value, int) or not 0 <= value <= 255
+    if any(not isinstance(value, int) or not MIN_BYTE_VALUE <= value <= MAX_BYTE_VALUE
            for value in values):
         raise InterpreterError(
             "Область команд содержит некорректные байты."
@@ -166,18 +171,18 @@ def write_memory_dump(memory, output_path, start, end):
             "Начальный адрес не может быть больше конечного."
         )
 
-    root = ET.Element(
+    root = element_tree.Element(
         "memory",
         start=str(start),
         end=str(end),
     )
 
     for address in range(start, end + 1):
-        cell = ET.SubElement(root, "cell", address=str(address))
+        cell = element_tree.SubElement(root, "cell", address=str(address))
         cell.text = str(memory.get(address, 0))
 
-    tree = ET.ElementTree(root)
-    ET.indent(tree, space="    ")
+    tree = element_tree.ElementTree(root)
+    element_tree.indent(tree, space="    ")
 
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
