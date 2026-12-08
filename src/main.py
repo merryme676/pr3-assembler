@@ -90,7 +90,8 @@ def main():
             f"Программа успешно собрана. "
             f"Команд: {len(instructions)}."
         )
-        print(f"Размер бинарного файла: {len(binary)} байт.")
+        print(f"Размер бинарного файла: "
+              f"{len(binary)} байт.")
         print(f"Файл сохранён: {output_path}")
 
     except (OSError, AssemblerError) as error:

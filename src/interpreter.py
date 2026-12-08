@@ -39,7 +39,8 @@ def reverse_bits(value):
     """Reverse the significant bits of a non-negative integer."""
     if not isinstance(value, int) or value < 0:
         raise InterpreterError(
-            f"Недопустимое значение для bitreverse: {value}."
+            f"Недопустимое значение для bitreverse: "
+            f" {value}."
         )
 
     reversed_value = 0
@@ -56,15 +57,23 @@ def read_code_bytes(memory, address, size, program_size):
     """Read instruction bytes from unified memory."""
     if address + size > program_size:
         raise InterpreterError(
-            "Бинарный файл содержит неполную команду."
+            "Бинарный файл содержит "
+            "неполную команду."
         )
 
-    values = [memory.get(index, 0) for index in range(address, address + size)]
+    values = [
+        memory.get(index, 0)
+        for index in range(address, address + size)
+    ]
 
-    if any(not isinstance(value, int) or not MIN_BYTE_VALUE <= value <= MAX_BYTE_VALUE
-           for value in values):
+    if any(
+        not isinstance(value, int)
+        or not MIN_BYTE_VALUE <= value <= MAX_BYTE_VALUE
+        for value in values
+    ):
         raise InterpreterError(
-            "Область команд содержит некорректные байты."
+            "Область команд содержит "
+            "некорректные байты."
         )
 
     return bytes(values)
@@ -133,7 +142,8 @@ class VirtualMachine:
 
         if not isinstance(value, int) or value < 0:
             raise InterpreterError(
-                f"Недопустимое значение памяти: {value}."
+                f"Недопустимое значение памяти: "
+                f"{value}."
             )
 
         self.memory[address] = value
@@ -195,7 +205,8 @@ def write_memory_dump(memory, output_path, start, end):
 
     if start > end:
         raise InterpreterError(
-            "Начальный адрес не может быть больше конечного."
+            "Начальный адрес не может быть "
+            "больше конечного."
         )
 
     root = element_tree.Element(
@@ -276,7 +287,8 @@ def main():
 
         print("Программа успешно выполнена.")
         print(
-            f"Выполнено команд: {machine.executed_instructions}."
+            f"Выполнено команд: "
+            f"{machine.executed_instructions}."
         )
         print(f"Дамп памяти сохранён: {args.dump}")
 

@@ -37,15 +37,21 @@ def get_instruction_specification(instruction):
     operation = instruction.get("operation")
 
     if operation not in INSTRUCTION_FORMATS:
-        raise AssemblerError(f"Неизвестная команда: {operation}.")
+        raise AssemblerError(
+            "Некорректный код операции."
+        )
 
     specification = INSTRUCTION_FORMATS[operation]
 
     if instruction.get("A") != specification["opcode"]:
-        raise AssemblerError("Некорректный код операции.")
+        raise AssemblerError(
+            "Некорректный код операции."
+        )
 
     if instruction.get("size") != specification["size"]:
-        raise AssemblerError("Некорректный размер команды.")
+        raise AssemblerError(
+            "Некорректный размер команды."
+        )
 
     return specification
 
@@ -54,7 +60,8 @@ def validate_field(value, bit_width, field_name):
     """Check that a field fits into its bit width."""
     if not isinstance(value, int) or not 0 <= value < (1 << bit_width):
         raise AssemblerError(
-            f"Поле {field_name} выходит за допустимый диапазон."
+            f"Поле {field_name} выходит за "
+            "допустимый диапазон."
         )
 
 
