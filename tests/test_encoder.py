@@ -1,9 +1,9 @@
 """Tests for machine code encoding."""
 
 import pytest
+from src.errors import AssemblerError
 
 from src.encoder import encode_instruction, encode_program
-from src.errors import AssemblerError
 from src.parser import parse_source
 
 EXPECTED_PROGRAM_SIZE = 30
@@ -56,7 +56,10 @@ bitreverse(450, 991)
     instructions = parse_source(source)
 
     for instruction in instructions:
-        assert len(encode_instruction(instruction)) == STANDARD_INSTRUCTION_SIZE
+        assert (
+            len(encode_instruction(instruction))
+            == STANDARD_INSTRUCTION_SIZE
+        )
 
 
 def test_rejects_invalid_opcode():

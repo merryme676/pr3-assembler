@@ -35,14 +35,16 @@ def create_instruction(name, opcode, fields, size):
 
     if address > MAX_ADDRESS:
         raise AssemblySyntaxError(
-            f"Адрес команды {name} выходит за пределы 26 бит."
+            f"Адрес команды {name} выходит "
+            "за пределы 26 бит."
         )
 
     operand_limit = MAX_CONSTANT if name == "load" else MAX_ADDRESS
 
     if operand > operand_limit:
         raise AssemblySyntaxError(
-            f"Операнд команды {name} выходит за допустимый диапазон."
+            f"Операнд команды {name} выходит "
+            "за допустимый диапазон."
         )
 
     return {
@@ -82,7 +84,8 @@ def parse_source(source):
     except UnexpectedInput as error:
         context = error.get_context(source).strip()
         message = (
-            f"Синтаксическая ошибка: строка {error.line}, "
+            f"Синтаксическая ошибка: строка "
+            f"{error.line}, "
             f"столбец {error.column}."
         )
 
