@@ -7,10 +7,13 @@ from src.errors import InterpreterError
 from src.interpreter import VirtualMachine, reverse_bits
 from src.parser import parse_source
 
+EXPECTED_REVERSED_BITS = 0b1011
+EXPECTED_MEMORY_VALUE = 11
+
 
 def test_reverse_bits():
     """Reverse significant bits of a number."""
-    assert reverse_bits(0b1101) == 0b1011
+    assert reverse_bits(0b1101) == EXPECTED_REVERSED_BITS
 
 
 def test_reverse_bits_zero():
@@ -39,4 +42,4 @@ bitreverse(500, 501)
     machine = VirtualMachine(binary)
     machine.run()
 
-    assert machine.read_memory(503) == 11
+    assert machine.read_memory(503) == EXPECTED_MEMORY_VALUE
